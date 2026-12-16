@@ -18,6 +18,18 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              var ok = ['yourdomain.com', 'www.yourdomain.com', 'localhost', '127.0.0.1'];
+              if (ok.indexOf(location.hostname) === -1) {
+                document.documentElement.innerHTML = 'This copy is not allowed.';
+              }
+            `,
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );
