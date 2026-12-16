@@ -40,7 +40,7 @@ const views = {
           <img src="assets/foil1.webp" alt="">
           <img src="assets/foil2.webp" alt="">
         </div>
-        <p class="drawer-lead"><strong>Two sisters. One freezer.</strong> Nell &amp; Roo started Fruup! in a converted Pipwick dairy with a single borrowed batch-freezer and a crate of bruised passion fruit.</p>
+        <p class="drawer-lead"><strong>Two sisters. One freezer.</strong> Nell &amp; Roo started Burst! in a converted Pipwick dairy with a single borrowed batch-freezer and a crate of bruised passion fruit.</p>
         <div class="info-card">
           <h3>Real fruit, zero fluff</h3>
           <p>Every bar is pressed from whole-fruit purée, set around a juicy core, and dipped in a razor-thin coat of single-origin 70% dark chocolate.</p>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fruup! — Small-batch fruit ice</title>
+  <title>Burst! — Small-batch fruit ice</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -54,8 +54,8 @@
 
   <div class="shop-shell" id="shop-shell">
     <header class="mast">
-      <a href="#0" class="brand" id="brand-home" aria-label="Fruup! home">
-        <img src="assets/mark.svg" alt="Fruup!">
+      <a href="#0" class="brand" id="brand-home" aria-label="Burst! home">
+        <img src="assets/mark.svg" alt="Burst!">
       </a>
 
       <nav class="nav" aria-label="Main navigation">
@@ -135,9 +135,14 @@
               <svg class="burst" aria-hidden="true"><use href="#i-burst"/></svg>
               <span>Sold out</span>
             </div>
-            <button type="button" class="alt-btn" id="try-alt-btn">
-              <span>Try Wild Berry</span>
-              <svg class="ico-sm" aria-hidden="true"><use href="#i-arrow"/></svg>
+            <button type="button" class="arrow-fill-btn" id="try-alt-btn" data-pressed="false" style="height:48px;--icon-circle:34px">
+              <span class="afb-label">Try Wild Berry</span>
+              <span class="afb-fill-bg" aria-hidden="true"></span>
+              <span class="afb-fill-label" aria-hidden="true">Try Wild Berry</span>
+              <span class="afb-circle" aria-hidden="true">
+                <svg class="afb-arrow afb-arrow-in"><use href="#i-arrow"/></svg>
+                <svg class="afb-arrow afb-arrow-out"><use href="#i-arrow"/></svg>
+              </span>
             </button>
           </div>
         </div>
@@ -161,23 +166,18 @@
 
         <div class="packets" id="packets">
           <button type="button" class="packet active" data-idx="0" style="--rot:-11deg" aria-label="Passion Fruit">
-            <span class="tip">Passion Fruit</span>
             <img src="assets/foil0.webp" alt="">
           </button>
           <button type="button" class="packet" data-idx="1" style="--rot:-6deg" aria-label="Wild Berry">
-            <span class="tip">Wild Berry</span>
             <img src="assets/foil1.webp" alt="">
           </button>
           <button type="button" class="packet" data-idx="2" style="--rot:3deg" aria-label="Lime Mint">
-            <span class="tip">Lime Mint</span>
             <img src="assets/foil2.webp" alt="">
           </button>
           <button type="button" class="packet" data-idx="3" style="--rot:7deg" aria-label="Mango Crunch">
-            <span class="tip">Mango Crunch</span>
             <img src="assets/foil3.webp" alt="">
           </button>
           <button type="button" class="packet" data-idx="4" style="--rot:12deg" aria-label="Black Cherry (Sold out)">
-            <span class="tip">Black Cherry · Sold out</span>
             <img src="assets/foil4.webp" alt="">
           </button>
         </div>

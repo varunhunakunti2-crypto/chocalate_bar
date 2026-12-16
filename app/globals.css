@@ -91,7 +91,7 @@ body.drawer-open .shop-shell {
 .stage {
   grid-area: stage;
   position: relative;
-  height: min(60vh, 520px);
+  height: min(63vh, 560px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -149,9 +149,9 @@ body.drawer-open .shop-shell {
 
 .packet {
   position: relative;
-  width: 52px;
-  height: 92px;
-  padding: 4px;
+  width: 56px;
+  height: 84px;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -159,20 +159,22 @@ body.drawer-open .shop-shell {
 }
 
 .packet img {
-  max-width: 100%;
-  max-height: 82px;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  transform: rotate(var(--rot, 0deg));
+  transform: rotate(var(--rot, 0deg)) scale(1);
   filter: drop-shadow(0 6px 10px rgba(37, 20, 119, .18));
-  transition: transform .28s var(--spring);
+  transition: transform .34s var(--spring), filter .28s ease;
 }
 
 .packet:hover img {
-  transform: rotate(0deg) translateY(-6px) scale(1.08);
+  transform: rotate(0deg) translateY(-14px) scale(1.24);
+  filter: drop-shadow(0 16px 22px rgba(37, 20, 119, .28));
 }
 
 .packet.active img {
-  transform: rotate(var(--rot, 0deg)) translateY(-5px) scale(1.1);
+  transform: rotate(0deg) translateY(-10px) scale(1.2);
+  filter: drop-shadow(0 14px 20px rgba(37, 20, 119, .26));
 }
 
 .packet.active::after {
@@ -185,28 +187,6 @@ body.drawer-open .shop-shell {
   border-radius: 999px;
   background: var(--ink);
   transform: rotate(-2deg);
-}
-
-.packet .tip {
-  position: absolute;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  transform: translateX(-50%) translateY(4px);
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  padding: 5px 10px;
-  border-radius: 999px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .18s ease, transform .18s ease;
-}
-
-.packet:hover .tip {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
 }
 
 .flying {
@@ -261,9 +241,9 @@ body.drawer-open .shop-shell {
       "info"
       "lineup";
   }
-  .stage { height: min(44vh, 360px); }
+  .stage { height: min(46vh, 390px); }
 }
 
 @media (max-width: 760px) {
-  .packet { width: 42px; height: 76px; }
+  .packet { width: 44px; height: 68px; }
 }

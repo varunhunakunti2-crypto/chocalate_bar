@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowLeft, ArrowRight, Box, Menu, Minus, Pencil, Plus, RotateCcw, Sparkles, X } from "lucide-react";
 import ArrowFillButton from "@/components/ui/arrow-fill-button";
@@ -42,7 +43,7 @@ export default function FruupShop() {
   const [toast, setToast] = useState<{ msg: string; undo: boolean } | null>(null);
 
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const basketRef = useRef<HTMLButtonElement>(null);
+  const basketRef = useRef<HTMLAnchorElement>(null);
   const badgeRef = useRef<HTMLSpanElement>(null);
   const pictureRef = useRef<HTMLDivElement>(null);
   const addWrapRef = useRef<HTMLDivElement>(null);
@@ -223,31 +224,33 @@ export default function FruupShop() {
               closeDrawer();
             }}
             className="justify-self-start inline-flex items-center transition-transform hover:scale-105 hover:-rotate-1"
-            aria-label="Fruup! home"
+            aria-label="Burst! home"
           >
-            <img src="/assets/mark.svg" alt="Fruup!" className="h-9 w-auto block" />
+            <img src="/assets/mark.svg" alt="Burst!" className="h-9 w-auto block" />
           </a>
 
           <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
-            <button type="button" onClick={() => openDrawer("flavours")} className="relative text-base font-semibold py-1.5 cursor-pointer hover:opacity-75">
+            <Link href="/flavours" className="relative text-base font-semibold py-1.5 cursor-pointer hover:opacity-75">
               <span>Flavours</span>
               <svg className="absolute left-1/2 -bottom-1 -translate-x-1/2 w-[72px] h-[9px] text-[#251477]" viewBox="0 0 88 10" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
                 <path d="M2 5c5.5-5 10.5 5 16 0s10.5 5 16 0 10.5 5 16 0 10.5 5 16 0 10.5 5 16 0" />
               </svg>
-            </button>
-            <button type="button" onClick={() => openDrawer("story")} className="text-base font-semibold py-1.5 cursor-pointer hover:opacity-75">
+            </Link>
+            <Link href="/story" className="text-base font-semibold py-1.5 cursor-pointer hover:opacity-75">
               Our story
-            </button>
-            <button type="button" onClick={() => openDrawer("delivery")} className="text-base font-semibold py-1.5 cursor-pointer hover:opacity-75">
+            </Link>
+            <Link href="/delivery" className="text-base font-semibold py-1.5 cursor-pointer hover:opacity-75">
               Delivery
-            </button>
+            </Link>
+            <Link href="/contact" className="text-base font-semibold py-1.5 cursor-pointer hover:opacity-75">
+              Contact
+            </Link>
           </nav>
 
           <div className="justify-self-end flex items-center gap-2.5">
-            <button
+            <Link
               ref={basketRef}
-              type="button"
-              onClick={() => openDrawer("box")}
+              href="/checkout"
               className="inline-flex items-center gap-2.5 bg-[#251477] text-[#fffbef] py-2 pr-3 pl-4 rounded-full text-[15px] font-semibold shadow-[0_6px_18px_rgba(37,20,119,0.16)] cursor-pointer transition-all hover:bg-[#38259b] hover:-translate-y-0.5"
             >
               <Box className="w-5 h-5" />
@@ -258,15 +261,14 @@ export default function FruupShop() {
               >
                 {items.length}
               </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => openDrawer("flavours")}
-              aria-label="Open menu"
+            </Link>
+            <Link
+              href="/flavours"
+              aria-label="Open flavours page"
               className="md:hidden inline-flex w-[42px] h-[42px] rounded-full border-[1.5px] border-[#251477]/30 items-center justify-center cursor-pointer"
             >
               <Menu className="w-5 h-5" />
-            </button>
+            </Link>
           </div>
         </header>
 
@@ -353,14 +355,21 @@ export default function FruupShop() {
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>Sold out</span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => pickFlavour(1)}
-                    className="h-12 px-5 rounded-full bg-[#251477] text-[#fffbef] text-[15px] font-bold inline-flex items-center gap-2.5 cursor-pointer hover:bg-[#38259b]"
-                  >
-                    <span>Try Wild Berry</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
+                  <ArrowFillButton
+                    btnText="Try Wild Berry"
+                    href="#wild-berry"
+                    bgColor="#251477"
+                    textColor="#fffbef"
+                    fillBgColor="#fffbef"
+                    fillTextColor="#251477"
+                    hoverFillBgColor="#fffbef"
+                    hoverFillTextColor="#251477"
+                    className="!h-[48px] !px-7 !pr-[62px] !text-[15px] !font-bold ![--icon-circle:34px] ![--icon-right:7px] max-[1025px]:!h-[48px] max-[1025px]:!px-7 max-[1025px]:!pr-[62px] max-[1025px]:!text-[15px] max-[1025px]:![--icon-circle:34px] max-[1025px]:![--icon-right:7px] max-md:!h-[48px] max-md:!px-7 max-md:!pr-[62px] max-md:!text-[15px] max-md:![--icon-circle:34px] max-md:![--icon-right:7px] shadow-[0_8px_20px_rgba(37,20,119,0.16)]"
+                    onClick={e => {
+                      e.preventDefault();
+                      pickFlavour(1);
+                    }}
+                  />
                 </div>
               )}
             </div>
@@ -400,7 +409,6 @@ export default function FruupShop() {
                   aria-label={f.soldOut ? `${f.name} (Sold out)` : f.name}
                   className={`packet ${f.id === active.id ? "active" : ""}`}
                 >
-                  <span className="tip">{f.soldOut ? `${f.name} · Sold out` : f.name}</span>
                   <img src={`/assets/foil${f.id}.webp`} alt="" />
                 </button>
               ))}
@@ -497,7 +505,7 @@ export default function FruupShop() {
                   <img src="/assets/foil2.webp" alt="" className="h-28 w-auto object-contain rotate-10 drop-shadow-md" />
                 </div>
                 <p className="text-[15.5px] leading-relaxed text-[#554879] mb-4">
-                  <strong className="text-[#251477]">Two sisters. One freezer.</strong> Nell &amp; Roo started Fruup! in a converted Pipwick dairy with a single borrowed batch-freezer and a crate of bruised passion fruit.
+                  <strong className="text-[#251477]">Two sisters. One freezer.</strong> Nell &amp; Roo started Burst! in a converted Pipwick dairy with a single borrowed batch-freezer and a crate of bruised passion fruit.
                 </p>
                 <div className="p-4 rounded-2xl border-[1.5px] border-[#251477]/15 mb-3">
                   <h3 className="font-bold text-[15px] mb-1">Real fruit, zero fluff</h3>
@@ -787,17 +795,13 @@ export default function FruupShop() {
                   <span>{formatMoney(totalPrice)}</span>
                 </div>
 
-                <button
-                  type="button"
-                  disabled={items.length === 0}
-                  onClick={() => {
-                    showToast("Preview order ready! Nothing was charged or sent.", false);
-                    closeDrawer();
-                  }}
-                  className="w-full h-12 rounded-full bg-[#251477] text-[#fffbef] text-[15px] font-bold inline-flex items-center justify-center mt-2.5 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed hover:bg-[#38259b]"
+                <Link
+                  href="/checkout"
+                  onClick={closeDrawer}
+                  className="w-full h-12 rounded-full bg-[#251477] text-[#fffbef] text-[15px] font-bold inline-flex items-center justify-center mt-2.5 hover:bg-[#38259b]"
                 >
-                  Complete preview order · {formatMoney(totalPrice)}
-                </button>
+                  Go to full checkout · {formatMoney(totalPrice)}
+                </Link>
                 <p className="text-center text-xs text-[#554879] mt-2.5">Local preview · Nothing will be charged or sent</p>
               </div>
             )}

@@ -2,6 +2,7 @@
 
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type CSSProperties, type PointerEvent } from "react";
 import { ArrowRight } from "lucide-react";
 
@@ -25,7 +26,7 @@ export interface ArrowFillButtonOwnProps {
   fillOnHover?: boolean;
 }
 
-export type ArrowFillButtonProps = ArrowFillButtonOwnProps & Omit<ComponentPropsWithoutRef<'a'>, keyof ArrowFillButtonOwnProps>;
+export type ArrowFillButtonProps = ArrowFillButtonOwnProps & Omit<ComponentPropsWithoutRef<typeof Link>, keyof ArrowFillButtonOwnProps | "href">;
 
 function ArrowFillButton({
   btnText = "Hover Me",
@@ -142,7 +143,7 @@ function ArrowFillButton({
   };
 
   return (
-    <a
+    <Link
       href={href}
       {...props}
       data-pressed={isPressed ? "true" : "false"}
@@ -177,7 +178,7 @@ function ArrowFillButton({
 
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 z-2 flex items-center px-[3vw] pr-[calc(var(--icon-circle)+var(--icon-right)+2vw)] text-(--btn-fill-text) [clip-path:inset(var(--circle-inset-y)_var(--icon-right)_var(--circle-inset-y)_calc(100%-var(--icon-right)-var(--icon-circle)))] max-[1025px]:px-[5vw] max-[1025px]:pr-[calc(var(--icon-circle)+var(--icon-right)+4vw)] max-md:px-[7vw] max-md:pr-[calc(var(--icon-circle)+var(--icon-right)+5vw)] ${
+        className={`pointer-events-none absolute inset-0 z-2 flex items-center justify-center px-7 pr-[62px] text-(--btn-fill-text) [clip-path:inset(var(--circle-inset-y)_var(--icon-right)_var(--circle-inset-y)_calc(100%-var(--icon-right)-var(--icon-circle)))] ${
           isReady
             ? "transition-all duration-450 ease-[cubic-bezier(0.785,0.135,0.15,0.86)] motion-reduce:transition-none group-hover:text-(--btn-fill-text-hover) group-hover:[clip-path:inset(0_0_0_0)] group-data-[pressed=true]:text-(--btn-fill-text-hover) group-data-[pressed=true]:[clip-path:inset(0_0_0_0)]"
             : ""
@@ -216,7 +217,7 @@ function ArrowFillButton({
             strokeWidth={1.8}
           />
         </span>
-    </a>
+    </Link>
   );
 }
 
