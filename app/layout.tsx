@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -18,19 +19,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              var ok = ['yourdomain.com', 'www.yourdomain.com', 'localhost', '127.0.0.1'];
-              if (ok.indexOf(location.hostname) === -1) {
-                document.documentElement.innerHTML = 'This copy is not allowed.';
-              }
-            `,
-          }}
-        />
-      </head>
-      <body>{children}</body>
+      <body>
+        <Script id="domain-guard" strategy="beforeInteractive">
+          {`
+            var ok = ['yourdomain.com', 'www.yourdomain.com', 'localhost', '127.0.0.1'];
+            if (ok.indexOf(location.hostname) === -1) {
+              document.documentElement.innerHTML = 'This copy is not allowed.';
+            }
+          `}
+        </Script>
+        {children}
+      </body>
     </html>
   );
 }

@@ -15,10 +15,12 @@ export default function StoryPage() {
       <main className="max-w-[1040px] mx-auto px-5 md:px-10 py-8 pb-20">
         <CutHeading phrase="OUR STORY" />
 
-        <div className="rounded-3xl bg-[#ffdf18] p-8 md:p-12 flex items-center justify-center gap-4 md:gap-8 mb-8 border-2 border-[#251477]/10">
-          <img src="/assets/foil0.webp" alt="" className="h-32 md:h-44 w-auto object-contain -rotate-10 drop-shadow-lg" />
-          <img src="/assets/foil1.webp" alt="" className="h-36 md:h-48 w-auto object-contain -translate-y-2 drop-shadow-lg" />
-          <img src="/assets/foil2.webp" alt="" className="h-32 md:h-44 w-auto object-contain rotate-10 drop-shadow-lg" />
+        <div className="rounded-3xl bg-[#ffdf18] p-8 md:p-12 flex flex-wrap items-center justify-center gap-4 md:gap-7 mb-8 border-2 border-[#251477]/10">
+          <img src="/assets/foil0.webp" alt="Passion Fruit" className="h-28 md:h-40 w-auto object-contain -rotate-10 drop-shadow-lg" />
+          <img src="/assets/foil1.webp" alt="Wild Berry" className="h-28 md:h-40 w-auto object-contain -rotate-5 -translate-y-1.5 drop-shadow-lg" />
+          <img src="/assets/foil2.webp" alt="Lime Mint" className="h-32 md:h-44 w-auto object-contain -translate-y-3 drop-shadow-lg" />
+          <img src="/assets/foil3.webp" alt="Mango Crunch" className="h-28 md:h-40 w-auto object-contain rotate-5 -translate-y-1.5 drop-shadow-lg" />
+          <img src="/assets/foil4.webp" alt="Black Cherry" className="h-28 md:h-40 w-auto object-contain rotate-10 drop-shadow-lg" />
         </div>
 
         <p className="text-xl md:text-2xl font-bold leading-snug mb-8 max-w-3xl">

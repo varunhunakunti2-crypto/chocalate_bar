@@ -122,19 +122,17 @@ export function FlavourDetailClient({ flavour }: { flavour: Flavour }) {
                   <Sparkles className="w-3.5 h-3.5" />
                   Sold out
                 </span>
-                <Link href={`/flavours/${FLAVOURS[1].slug}`}>
-                  <ArrowFillButton
-                    btnText="Try Wild Berry"
-                    href={`/flavours/${FLAVOURS[1].slug}`}
-                    bgColor="#251477"
-                    textColor="#fffbef"
-                    fillBgColor="#fffbef"
-                    fillTextColor="#251477"
-                    hoverFillBgColor="#fffbef"
-                    hoverFillTextColor="#251477"
-                    className="!h-[48px] !px-7 !pr-[62px] !text-[15px] !font-bold ![--icon-circle:34px] ![--icon-right:7px] max-[1025px]:!h-[48px] max-[1025px]:!px-7 max-[1025px]:!pr-[62px] max-[1025px]:!text-[15px] max-[1025px]:![--icon-circle:34px] max-[1025px]:![--icon-right:7px] max-md:!h-[48px] max-md:!px-7 max-md:!pr-[62px] max-md:!text-[15px] max-md:![--icon-circle:34px] max-md:![--icon-right:7px]"
-                  />
-                </Link>
+                <ArrowFillButton
+                  btnText="Try Wild Berry"
+                  href={`/flavours/${FLAVOURS[1].slug}`}
+                  bgColor="#251477"
+                  textColor="#fffbef"
+                  fillBgColor="#fffbef"
+                  fillTextColor="#251477"
+                  hoverFillBgColor="#fffbef"
+                  hoverFillTextColor="#251477"
+                  className="!h-[48px] !px-7 !pr-[62px] !text-[15px] !font-bold ![--icon-circle:34px] ![--icon-right:7px] max-[1025px]:!h-[48px] max-[1025px]:!px-7 max-[1025px]:!pr-[62px] max-[1025px]:!text-[15px] max-[1025px]:![--icon-circle:34px] max-[1025px]:![--icon-right:7px] max-md:!h-[48px] max-md:!px-7 max-md:!pr-[62px] max-md:!text-[15px] max-md:![--icon-circle:34px] max-md:![--icon-right:7px]"
+                />
               </div>
               {notified ? (
                 <p className="inline-flex items-center gap-1.5 text-sm font-bold">

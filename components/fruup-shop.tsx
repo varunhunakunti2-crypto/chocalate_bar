@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { ArrowLeft, ArrowRight, Box, Menu, Minus, Pencil, Plus, RotateCcw, Sparkles, Star, X } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowLeft, ArrowRight, Box, CheckCircle2, Mail, Menu, Minus, Pencil, Plus, RotateCcw, Snowflake, Sparkles, Star, Truck, X } from "lucide-react";
 import ArrowFillButton from "@/components/ui/arrow-fill-button";
+import { SlideTabs } from "@/components/ui/slide-tabs";
 import { buildCutSvg } from "@/lib/cut";
 import { BOX_SIZES, FLAVOURS, GIFT_PRESETS, formatMoney } from "@/lib/flavours";
 
@@ -45,6 +47,13 @@ export default function FruupShop() {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const [notifyEmail, setNotifyEmail] = useState("");
   const [notified, setNotified] = useState(false);
+  const [postcode, setPostcode] = useState("");
+  const [postcodeMsg, setPostcodeMsg] = useState<string | null>(null);
+  const [contactName, setContactName] = useState("");
+  const [contactEmail, setContactEmail] = useState("");
+  const [contactTopic, setContactTopic] = useState("General question");
+  const [contactMessage, setContactMessage] = useState("");
+  const [contactSent, setContactSent] = useState(false);
 
   const dialogRef = useRef<HTMLDialogElement>(null);
   const basketRef = useRef<HTMLAnchorElement>(null);
@@ -229,7 +238,7 @@ export default function FruupShop() {
 
   return (
     <>
-      <div className="shop-shell">
+      <div className="shop-shell" id="flavours">
         <header className="mast">
           <a
             href="#0"
@@ -244,22 +253,15 @@ export default function FruupShop() {
             <img src="/assets/mark.svg" alt="Burst!" className="h-9 w-auto block" />
           </a>
 
-          <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
-            <Link href="/" className="relative text-base font-semibold py-1.5 cursor-pointer hover:opacity-75">
-              <span>Flavours</span>
-              <svg className="absolute left-1/2 -bottom-1 -translate-x-1/2 w-[72px] h-[9px] text-[#251477]" viewBox="0 0 88 10" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-                <path d="M2 5c5.5-5 10.5 5 16 0s10.5 5 16 0 10.5 5 16 0 10.5 5 16 0 10.5 5 16 0" />
-              </svg>
-            </Link>
-            <Link href="/story" className="text-base font-semibold py-1.5 cursor-pointer hover:opacity-75">
-              Our story
-            </Link>
-            <Link href="/delivery" className="text-base font-semibold py-1.5 cursor-pointer hover:opacity-75">
-              Delivery
-            </Link>
-            <Link href="/contact" className="text-base font-semibold py-1.5 cursor-pointer hover:opacity-75">
-              Contact
-            </Link>
+          <nav className="hidden md:block" aria-label="Main navigation">
+            <SlideTabs
+              items={[
+                { label: "Flavours", href: "#flavours", active: true },
+                { label: "Our story", href: "#story" },
+                { label: "Delivery", href: "#delivery" },
+                { label: "Contact", href: "#contact" },
+              ]}
+            />
           </nav>
 
           <div className="justify-self-end flex items-center gap-2.5">
@@ -515,6 +517,290 @@ export default function FruupShop() {
           </nav>
         </main>
       </div>
+
+      {/* Section 2: Our Story */}
+      <motion.section
+        id="story"
+        initial={{ opacity: 0, y: 44 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-[2] bg-[#fffbef] text-[#251477] py-20 px-5 md:px-10"
+      >
+        <div className="max-w-[1040px] mx-auto">
+          <CutHeading phrase="OUR STORY" />
+
+          <div className="rounded-3xl bg-[#ffdf18] p-8 md:p-12 flex flex-wrap items-center justify-center gap-4 md:gap-7 mb-8 border-2 border-[#251477]/10">
+            <img src="/assets/foil0.webp" alt="Passion Fruit" className="h-28 md:h-40 w-auto object-contain -rotate-10 drop-shadow-lg" />
+            <img src="/assets/foil1.webp" alt="Wild Berry" className="h-28 md:h-40 w-auto object-contain -rotate-5 -translate-y-1.5 drop-shadow-lg" />
+            <img src="/assets/foil2.webp" alt="Lime Mint" className="h-32 md:h-44 w-auto object-contain -translate-y-3 drop-shadow-lg" />
+            <img src="/assets/foil3.webp" alt="Mango Crunch" className="h-28 md:h-40 w-auto object-contain rotate-5 -translate-y-1.5 drop-shadow-lg" />
+            <img src="/assets/foil4.webp" alt="Black Cherry" className="h-28 md:h-40 w-auto object-contain rotate-10 drop-shadow-lg" />
+          </div>
+
+          <p className="text-xl md:text-2xl font-bold leading-snug mb-8 max-w-3xl">
+            Two sisters. One tempering room. Nell &amp; Roo started Burst! in a converted Pipwick dairy with a single borrowed marble slab and a crate of bruised passion fruit.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+            <div className="p-6 rounded-3xl border-[1.5px] border-[#251477]/15 bg-white/60">
+              <div className="text-xs font-extrabold uppercase tracking-widest text-[#ff72ab] mb-2">01 · Real Fruit</div>
+              <h3 className="text-lg font-black mb-2">Pressed each morning</h3>
+              <p className="text-sm leading-relaxed text-[#554879]">
+                Every bar begins with whole-fruit purée, toasted oats, and a juicy seeded core — never concentrates or synthetic extracts.
+              </p>
+            </div>
+            <div className="p-6 rounded-3xl border-[1.5px] border-[#251477]/15 bg-white/60">
+              <div className="text-xs font-extrabold uppercase tracking-widest text-[#ff72ab] mb-2">02 · Dark Cocoa</div>
+              <h3 className="text-lg font-black mb-2">70% wafer-thin snap</h3>
+              <p className="text-sm leading-relaxed text-[#554879]">
+                We temper single-origin 70% dark chocolate so it cracks cleanly on the first bite without overpowering the bright fruit centre.
+              </p>
+            </div>
+            <div className="p-6 rounded-3xl border-[1.5px] border-[#251477]/15 bg-white/60">
+              <div className="text-xs font-extrabold uppercase tracking-widest text-[#ff72ab] mb-2">03 · Small Batch</div>
+              <h3 className="text-lg font-black mb-2">Seasonal harvests only</h3>
+              <p className="text-sm leading-relaxed text-[#554879]">
+                When a harvest batch sells out (like our Black Cherry reserve), we rest it until the next crate arrives from the orchard.
+              </p>
+            </div>
+          </div>
+
+          <ArrowFillButton
+            btnText="Explore all 5 flavours"
+            href="#flavours"
+            bgColor="#251477"
+            textColor="#fffbef"
+            fillBgColor="#fffbef"
+            fillTextColor="#251477"
+            hoverFillBgColor="#fffbef"
+            hoverFillTextColor="#251477"
+            className="!h-[52px] !px-7 !pr-[62px] !text-[15.5px] !font-bold ![--icon-circle:38px] ![--icon-right:7px] max-[1025px]:!h-[52px] max-[1025px]:!px-7 max-[1025px]:!pr-[62px] max-[1025px]:!text-[15.5px] max-[1025px]:![--icon-circle:38px] max-[1025px]:![--icon-right:7px] max-md:!h-[52px] max-md:!px-7 max-md:!pr-[62px] max-md:!text-[15.5px] max-md:![--icon-circle:38px] max-md:![--icon-right:7px]"
+          />
+        </div>
+      </motion.section>
+
+      {/* Section 3: Delivery */}
+      <motion.section
+        id="delivery"
+        initial={{ opacity: 0, y: 44 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-[2] bg-[#a8f483] text-[#251477] py-20 px-5 md:px-10"
+      >
+        <div className="max-w-[1040px] mx-auto">
+          <CutHeading phrase="DELIVERY" />
+          <p className="text-lg leading-relaxed max-w-2xl mb-8">
+            Packed in insulated cocoa-husk cartons so every energy bar arrives crisp with a clean 70% chocolate snap.
+          </p>
+
+          <form
+            onSubmit={e => {
+              e.preventDefault();
+              const clean = postcode.trim().toUpperCase();
+              if (!clean) return;
+              const isLocal = /^(SW|SE|E|N|W|NW|EC|WC|PIP)/.test(clean);
+              setPostcodeMsg(
+                isLocal
+                  ? `${clean} qualifies for next-day Pipwick & London chilled van delivery (${formatDeliveryDate(1)}).`
+                  : `${clean} qualifies for tracked 24-hour temperature-controlled UK courier (${formatDeliveryDate(2)}).`
+              );
+            }}
+            className="p-6 rounded-3xl bg-[#fffbef] border-[1.5px] border-[#251477]/15 mb-8"
+          >
+            <label htmlFor="home-postcode" className="block text-sm font-extrabold uppercase tracking-wider mb-2">
+              Check your postcode
+            </label>
+            <div className="flex flex-wrap gap-3">
+              <input
+                id="home-postcode"
+                type="text"
+                value={postcode}
+                onChange={e => setPostcode(e.target.value)}
+                placeholder="e.g. SW1A 1AA or M1 1AE"
+                className="flex-1 min-w-[220px] h-12 px-4 rounded-full border-[1.5px] border-[#251477]/25 bg-white text-[#251477] font-semibold"
+              />
+              <button
+                type="submit"
+                className="h-12 px-6 rounded-full bg-[#251477] text-[#fffbef] font-bold cursor-pointer hover:bg-[#38259b]"
+              >
+                Check availability
+              </button>
+            </div>
+            {postcodeMsg && (
+              <p className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-[#251477]">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>{postcodeMsg}</span>
+              </p>
+            )}
+          </form>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+            <div className="p-6 rounded-3xl bg-[#fffbef] border-[1.5px] border-[#251477]/15">
+              <Truck className="w-6 h-6 mb-3" />
+              <h3 className="text-lg font-black mb-1">Next local dispatch · {formatDeliveryDate(1)}</h3>
+              <p className="text-sm text-[#554879] leading-relaxed">
+                Order before 16:00 for next-day chilled van delivery across Pipwick &amp; Greater London.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-3xl bg-[#fffbef] border-[1.5px] border-[#251477]/15">
+              <Snowflake className="w-6 h-6 mb-3" />
+              <h3 className="text-lg font-black mb-1">36-hour doorstep guarantee</h3>
+              <p className="text-sm text-[#554879] leading-relaxed">
+                Not home when the courier arrives? Our insulated packs keep your bars cool and bloom-free for up to 36 hours. Free UK shipping on 12-bar and 18-bar boxes.
+              </p>
+            </div>
+          </div>
+
+          <ArrowFillButton
+            btnText="Go to my box"
+            href="/checkout"
+            bgColor="#251477"
+            textColor="#fffbef"
+            fillBgColor="#fffbef"
+            fillTextColor="#251477"
+            hoverFillBgColor="#fffbef"
+            hoverFillTextColor="#251477"
+            className="!h-[52px] !px-7 !pr-[62px] !text-[15.5px] !font-bold ![--icon-circle:38px] ![--icon-right:7px] max-[1025px]:!h-[52px] max-[1025px]:!px-7 max-[1025px]:!pr-[62px] max-[1025px]:!text-[15.5px] max-[1025px]:![--icon-circle:38px] max-[1025px]:![--icon-right:7px] max-md:!h-[52px] max-md:!px-7 max-md:!pr-[62px] max-md:!text-[15.5px] max-md:![--icon-circle:38px] max-md:![--icon-right:7px]"
+          />
+        </div>
+      </motion.section>
+
+      {/* Section 4: Contact & FAQs */}
+      <motion.section
+        id="contact"
+        initial={{ opacity: 0, y: 44 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-[2] bg-[#ff82a7] text-[#251477] py-20 px-5 md:px-10"
+      >
+        <div className="max-w-[1040px] mx-auto">
+          <CutHeading phrase="CONTACT" />
+          <p className="text-lg leading-relaxed max-w-2xl mb-8">
+            Questions about allergens, gifting, or stocking Burst! in your local shop? Drop us a note below.
+          </p>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="p-6 md:p-8 rounded-3xl bg-[#fffbef] border-[1.5px] border-[#251477]/15">
+              {contactSent ? (
+                <div className="py-10 text-center">
+                  <CheckCircle2 className="w-12 h-12 mx-auto mb-3 text-emerald-600" />
+                  <h3 className="text-2xl font-black mb-2">Message received!</h3>
+                  <p className="text-sm text-[#554879] mb-6">
+                    Thanks {contactName} — Nell &amp; Roo will reply to {contactEmail} within one working day. (Local preview — nothing was sent.)
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setContactSent(false);
+                      setContactMessage("");
+                    }}
+                    className="h-11 px-6 rounded-full bg-[#251477] text-[#fffbef] font-bold cursor-pointer"
+                  >
+                    Send another note
+                  </button>
+                </div>
+              ) : (
+                <form
+                  onSubmit={e => {
+                    e.preventDefault();
+                    if (!contactName.trim() || !contactEmail.trim() || !contactMessage.trim()) return;
+                    setContactSent(true);
+                  }}
+                  className="flex flex-col gap-4"
+                >
+                  <div className="flex items-center gap-2 font-black text-lg">
+                    <Mail className="w-5 h-5" />
+                    <span>Write to us</span>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-extrabold uppercase tracking-wider mb-1">Your name</label>
+                    <input
+                      required
+                      value={contactName}
+                      onChange={e => setContactName(e.target.value)}
+                      placeholder="Alex Morgan"
+                      className="w-full h-11 px-3.5 rounded-xl border-[1.5px] border-[#251477]/20 bg-white font-medium"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-extrabold uppercase tracking-wider mb-1">Email</label>
+                    <input
+                      required
+                      type="email"
+                      value={contactEmail}
+                      onChange={e => setContactEmail(e.target.value)}
+                      placeholder="alex@example.com"
+                      className="w-full h-11 px-3.5 rounded-xl border-[1.5px] border-[#251477]/20 bg-white font-medium"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-extrabold uppercase tracking-wider mb-1">Topic</label>
+                    <select
+                      value={contactTopic}
+                      onChange={e => setContactTopic(e.target.value)}
+                      className="w-full h-11 px-3.5 rounded-xl border-[1.5px] border-[#251477]/20 bg-white font-semibold"
+                    >
+                      <option>General question</option>
+                      <option>Order &amp; delivery</option>
+                      <option>Wholesale &amp; stockists</option>
+                      <option>Allergens &amp; nutrition</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-extrabold uppercase tracking-wider mb-1">Message</label>
+                    <textarea
+                      required
+                      rows={4}
+                      value={contactMessage}
+                      onChange={e => setContactMessage(e.target.value)}
+                      placeholder="Tell us how we can help..."
+                      className="w-full p-3.5 rounded-xl border-[1.5px] border-[#251477]/20 bg-white font-medium"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="h-12 rounded-full bg-[#251477] text-[#fffbef] font-bold cursor-pointer hover:bg-[#38259b]"
+                  >
+                    Send message
+                  </button>
+                </form>
+              )}
+            </div>
+
+            <div className="flex flex-col gap-4">
+              <h3 className="text-xl font-black">Frequently asked</h3>
+              {[
+                {
+                  q: "Are all Burst! bars dairy-free and vegan?",
+                  a: "Yes — every flavour is pressed from whole-fruit purée and dipped in dairy-free 70% dark chocolate. Our kitchen also handles tree nuts and soy.",
+                },
+                {
+                  q: "How should I store my Burst! energy bars?",
+                  a: "Keep them in a cool, dry cupboard (15–20 °C) for up to 6 months. In warm summer weather, pop them in the fridge for 10 minutes before unwrapping for maximum snap.",
+                },
+                {
+                  q: "Can I stock Burst! in my café or shop?",
+                  a: "Yes! Use the wholesale option and Nell & Roo will send our trade counter display and tasting box details.",
+                },
+              ].map(item => (
+                <div key={item.q} className="p-5 rounded-3xl bg-[#fffbef] border-[1.5px] border-[#251477]/15">
+                  <h4 className="font-black text-base mb-1.5">{item.q}</h4>
+                  <p className="text-sm leading-relaxed text-[#554879]">{item.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </motion.section>
 
       {/* Slide-over Drawer */}
       <dialog

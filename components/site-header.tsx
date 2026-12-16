@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Box, Menu, X } from "lucide-react";
+import { SlideTabs } from "@/components/ui/slide-tabs";
 import { STORAGE_KEY } from "@/lib/flavours";
 
 export function SiteHeader({ activeRoute }: { activeRoute: "home" | "flavours" | "story" | "delivery" | "contact" | "checkout" }) {
@@ -33,10 +34,10 @@ export function SiteHeader({ activeRoute }: { activeRoute: "home" | "flavours" |
   }, []);
 
   const navItems: Array<{ label: string; href: string; key: typeof activeRoute }> = [
-    { label: "Flavours", href: "/", key: "flavours" },
-    { label: "Our story", href: "/story", key: "story" },
-    { label: "Delivery", href: "/delivery", key: "delivery" },
-    { label: "Contact", href: "/contact", key: "contact" },
+    { label: "Flavours", href: "/#flavours", key: "flavours" },
+    { label: "Our story", href: "/#story", key: "story" },
+    { label: "Delivery", href: "/#delivery", key: "delivery" },
+    { label: "Contact", href: "/#contact", key: "contact" },
   ];
 
   return (
@@ -46,21 +47,14 @@ export function SiteHeader({ activeRoute }: { activeRoute: "home" | "flavours" |
           <img src="/assets/mark.svg" alt="Burst!" className="h-9 w-auto block" />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
-          {navItems.map(item => (
-            <Link
-              key={item.key}
-              href={item.href}
-              className="relative text-base font-semibold py-1.5 text-[#251477] hover:opacity-75 transition-opacity"
-            >
-              <span>{item.label}</span>
-              {activeRoute === item.key && (
-                <svg className="absolute left-1/2 -bottom-1 -translate-x-1/2 w-[72px] h-[9px] text-[#251477]" viewBox="0 0 88 10" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-                  <path d="M2 5c5.5-5 10.5 5 16 0s10.5 5 16 0 10.5 5 16 0 10.5 5 16 0 10.5 5 16 0" />
-                </svg>
-              )}
-            </Link>
-          ))}
+        <nav className="hidden md:block" aria-label="Main navigation">
+          <SlideTabs
+            items={navItems.map(item => ({
+              label: item.label,
+              href: item.href,
+              active: activeRoute === item.key,
+            }))}
+          />
         </nav>
 
         <div className="justify-self-end flex items-center gap-2.5">
