@@ -35,20 +35,8 @@ body::before {
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(62% 58% at 68% 46%, rgba(255, 255, 255, .26) 0%, rgba(255, 255, 255, 0) 70%),
-    linear-gradient(180deg, rgba(255, 255, 255, .1) 0%, rgba(0, 0, 0, .03) 100%);
-}
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  background: url("/assets/grain.webp") repeat;
-  background-size: 260px 260px;
-  opacity: .054;
-  mix-blend-mode: multiply;
+    radial-gradient(62% 58% at 68% 46%, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, .08) 0%, rgba(0, 0, 0, .02) 100%);
 }
 
 @view-transition {
