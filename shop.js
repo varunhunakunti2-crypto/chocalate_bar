@@ -10,6 +10,7 @@
   const descEl = document.getElementById("flavour-desc");
   const qtyVal = document.getElementById("qty-val");
   const addPrice = document.getElementById("add-price");
+  const addPriceFill = document.getElementById("add-price-fill");
   const inStockControls = document.getElementById("in-stock-controls");
   const soldoutControls = document.getElementById("soldout-controls");
   const pictureEl = document.getElementById("picture");
@@ -45,8 +46,10 @@
     sealImg.hidden = !f.bestSeller;
     descEl.textContent = f.desc;
 
+    const priceText = formatMoney(f.price * qty);
     qtyVal.textContent = String(qty);
-    addPrice.textContent = formatMoney(f.price * qty);
+    addPrice.textContent = priceText;
+    if (addPriceFill) addPriceFill.textContent = priceText;
     inStockControls.hidden = f.soldOut;
     soldoutControls.hidden = !f.soldOut;
 
@@ -174,6 +177,20 @@
 
   document.getElementById("qty-minus").addEventListener("click", () => store.setQty(store.getQty() - 1));
   document.getElementById("qty-plus").addEventListener("click", () => store.setQty(store.getQty() + 1));
+
+  let pressTimer = null;
+  addBtn.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse") return;
+    clearTimeout(pressTimer);
+    addBtn.dataset.pressed = "true";
+  });
+  const releasePress = e => {
+    if (e.pointerType === "mouse") return;
+    clearTimeout(pressTimer);
+    pressTimer = setTimeout(() => { addBtn.dataset.pressed = "false"; }, 450);
+  };
+  addBtn.addEventListener("pointerup", releasePress);
+  addBtn.addEventListener("pointercancel", releasePress);
 
   addBtn.addEventListener("click", () => {
     const f = store.getActiveFlavour();

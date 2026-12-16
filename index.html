@@ -119,10 +119,14 @@
                 <svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>
               </button>
             </div>
-            <button type="button" class="add-btn" id="add-btn">
-              <span>Add to box</span>
-              <span class="sep" aria-hidden="true"></span>
-              <span id="add-price">£3.50</span>
+            <button type="button" class="arrow-fill-btn" id="add-btn" data-pressed="false">
+              <span class="afb-label">Add to box · <span id="add-price">£3.50</span></span>
+              <span class="afb-fill-bg" aria-hidden="true"></span>
+              <span class="afb-fill-label" aria-hidden="true">Add to box · <span id="add-price-fill">£3.50</span></span>
+              <span class="afb-circle" aria-hidden="true">
+                <svg class="afb-arrow afb-arrow-in"><use href="#i-arrow"/></svg>
+                <svg class="afb-arrow afb-arrow-out"><use href="#i-arrow"/></svg>
+              </span>
             </button>
           </div>
 

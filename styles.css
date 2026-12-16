@@ -84,6 +84,17 @@ button {
   border: 0;
   cursor: pointer;
   padding: 0;
+  transition:
+    background-color .22s ease,
+    color .22s ease,
+    border-color .22s ease,
+    box-shadow .22s ease,
+    transform .22s var(--spring),
+    opacity .22s ease;
+}
+
+button:active:not(:disabled) {
+  transform: scale(.96);
 }
 
 .ico { width: 20px; height: 20px; display: block; }
@@ -168,11 +179,14 @@ body.drawer-open .shop-shell {
   font-size: 15px;
   font-weight: 600;
   box-shadow: 0 6px 18px rgba(37, 20, 119, .16);
-  transition: background-color .2s ease, transform .22s var(--spring);
 }
 .basket-btn:hover {
   background: var(--ink-hover);
-  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(37, 20, 119, .26);
+  transform: translateY(-2px);
+}
+.basket-btn:hover .badge {
+  transform: scale(1.08);
 }
 
 .badge {
@@ -187,7 +201,7 @@ body.drawer-open .shop-shell {
   color: var(--ink);
   font-size: 14px;
   font-weight: 800;
-  transition: background-color .48s ease;
+  transition: background-color .48s ease, color .28s ease, transform .28s var(--spring);
 }
 
 .menu-btn {
@@ -198,6 +212,12 @@ body.drawer-open .shop-shell {
   border: 1.5px solid rgba(37, 20, 119, .28);
   align-items: center;
   justify-content: center;
+}
+.menu-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  transform: scale(1.06);
 }
 
 /* Main Counter Grid */
@@ -325,9 +345,12 @@ body.drawer-open .shop-shell {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color .18s ease;
 }
-.step-btn:hover { background: rgba(37, 20, 119, .09); }
+.step-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+  transform: scale(1.08);
+}
 
 .qty-val {
   min-width: 24px;
@@ -336,31 +359,117 @@ body.drawer-open .shop-shell {
   font-weight: 700;
 }
 
-.add-btn {
-  height: 52px;
-  padding: 0 24px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 15.5px;
-  font-weight: 700;
+/* ArrowFillButton (adapted to vanilla CSS from Hyperiux Vault) */
+.arrow-fill-btn {
+  --btn-bg: var(--ink);
+  --btn-text: var(--paper);
+  --btn-fill-bg: var(--paper);
+  --btn-fill-text: var(--ink);
+  --icon-circle: 38px;
+  --icon-right: 7px;
+  --circle-inset-y: calc((100% - var(--icon-circle)) / 2);
+  --afb-ease: cubic-bezier(0.785, 0.135, 0.15, 0.86);
+
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  justify-content: center;
+  height: 52px;
+  padding: 0 calc(var(--icon-circle) + var(--icon-right) + 18px) 0 26px;
+  border-radius: 999px;
+  border: 1.5px solid var(--btn-bg);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-size: 15.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
   box-shadow: 0 10px 24px rgba(37, 20, 119, .18);
-  transition: background-color .2s ease, transform .22s var(--spring);
 }
-.add-btn:hover {
-  background: var(--ink-hover);
-  transform: translateY(-2px);
+
+.afb-label {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 1px;
 }
-.add-btn:active {
-  transform: scale(.98);
+
+.afb-fill-bg {
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+  border-radius: 999px;
+  background: var(--btn-fill-bg);
+  inset: var(--circle-inset-y) var(--icon-right) var(--circle-inset-y) calc(100% - var(--icon-right) - var(--icon-circle));
+  transition: inset 450ms var(--afb-ease), background-color 450ms var(--afb-ease);
 }
-.add-btn .sep {
-  width: 1px;
+
+.afb-fill-label {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding: 0 calc(var(--icon-circle) + var(--icon-right) + 18px) 1px 26px;
+  color: var(--btn-fill-text);
+  white-space: nowrap;
+  clip-path: inset(var(--circle-inset-y) var(--icon-right) var(--circle-inset-y) calc(100% - var(--icon-right) - var(--icon-circle)));
+  transition: clip-path 450ms var(--afb-ease), color 450ms var(--afb-ease);
+}
+
+.arrow-fill-btn:hover .afb-fill-bg,
+.arrow-fill-btn[data-pressed="true"] .afb-fill-bg {
+  inset: 0;
+}
+
+.arrow-fill-btn:hover .afb-fill-label,
+.arrow-fill-btn[data-pressed="true"] .afb-fill-label {
+  clip-path: inset(0 0 0 0);
+}
+
+.afb-circle {
+  pointer-events: none;
+  position: absolute;
+  right: var(--icon-right);
+  top: 50%;
+  z-index: 3;
+  width: var(--icon-circle);
+  height: var(--icon-circle);
+  border-radius: 999px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--btn-fill-bg);
+  color: var(--btn-fill-text);
+}
+
+.afb-arrow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
   height: 18px;
-  background: rgba(255, 251, 239, .35);
+  transition: transform 450ms var(--afb-ease);
+}
+
+.afb-arrow-in {
+  transform: translate(-170%, -50%) scale(0);
+}
+
+.afb-arrow-out {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.arrow-fill-btn:hover .afb-arrow-in,
+.arrow-fill-btn[data-pressed="true"] .afb-arrow-in {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.arrow-fill-btn:hover .afb-arrow-out,
+.arrow-fill-btn[data-pressed="true"] .afb-arrow-out {
+  transform: translate(70%, -50%) scale(0);
 }
 
 .soldout {
@@ -395,11 +504,12 @@ body.drawer-open .shop-shell {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  transition: background-color .2s ease, transform .22s var(--spring);
+  box-shadow: 0 8px 20px rgba(37, 20, 119, .16);
 }
 .alt-btn:hover {
   background: var(--ink-hover);
-  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(37, 20, 119, .26);
+  transform: translateY(-2px);
 }
 
 /* Stage & Hero Product */
@@ -472,11 +582,13 @@ body.drawer-open .shop-shell {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color .2s ease, transform .22s var(--spring);
 }
 .circle-btn:hover {
-  background: rgba(37, 20, 119, .08);
-  transform: scale(1.06);
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  box-shadow: 0 8px 18px rgba(37, 20, 119, .18);
+  transform: scale(1.08);
 }
 
 .packets {
@@ -612,7 +724,12 @@ body.drawer-open .shop-shell {
   border: 1.5px solid rgba(37, 20, 119, .22);
 }
 .drawer-back[hidden] { display: none; }
-.drawer-back:hover { background: rgba(37, 20, 119, .06); }
+.drawer-back:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
 
 .drawer-close {
   width: 40px;
@@ -623,7 +740,12 @@ body.drawer-open .shop-shell {
   justify-content: center;
   border: 1.5px solid rgba(37, 20, 119, .2);
 }
-.drawer-close:hover { background: rgba(37, 20, 119, .07); }
+.drawer-close:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  transform: rotate(90deg) scale(1.06);
+}
 
 .drawer-body {
   flex: 1;
@@ -758,8 +880,13 @@ body.drawer-open .shop-shell {
   justify-content: center;
   gap: 8px;
   margin-top: 10px;
+  box-shadow: 0 8px 20px rgba(37, 20, 119, .16);
 }
-.cta-full:hover { background: var(--ink-hover); }
+.cta-full:hover:not(:disabled) {
+  background: var(--ink-hover);
+  box-shadow: 0 12px 26px rgba(37, 20, 119, .26);
+  transform: translateY(-2px);
+}
 
 .cta-outline {
   width: 100%;
@@ -774,7 +901,12 @@ body.drawer-open .shop-shell {
   gap: 8px;
   margin-top: 8px;
 }
-.cta-outline:hover { background: rgba(37, 20, 119, .05); }
+.cta-outline:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
 
 /* Box builder */
 .size-tabs {
@@ -790,6 +922,11 @@ body.drawer-open .shop-shell {
   text-align: center;
   font-size: 13.5px;
   font-weight: 700;
+}
+.size-tab:hover:not(.active) {
+  background: rgba(37, 20, 119, .08);
+  border-color: var(--ink);
+  transform: translateY(-1px);
 }
 .size-tab.active {
   background: var(--ink);
@@ -850,7 +987,12 @@ body.drawer-open .shop-shell {
   font-size: 13px;
   font-weight: 700;
 }
-.tool-pill:hover { background: rgba(37, 20, 119, .06); }
+.tool-pill:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
 .tool-pill:disabled { opacity: .4; cursor: not-allowed; }
 
 .mix-rows {
@@ -884,7 +1026,12 @@ body.drawer-open .shop-shell {
   justify-content: center;
   font-weight: 700;
 }
-.mini-btn:hover { background: rgba(37, 20, 119, .08); }
+.mini-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  transform: scale(1.08);
+}
 
 .note-box {
   padding: 12px 14px;
@@ -904,6 +1051,10 @@ body.drawer-open .shop-shell {
   background: rgba(37, 20, 119, .07);
   font-size: 12.5px;
   font-weight: 600;
+}
+.preset-chip:hover:not(.active) {
+  background: rgba(37, 20, 119, .16);
+  transform: translateY(-1px);
 }
 .preset-chip.active {
   background: var(--ink);
@@ -964,6 +1115,10 @@ body.drawer-open .shop-shell {
   color: var(--ink);
   font-weight: 800;
   font-size: 12.5px;
+}
+.toast-undo:hover {
+  background: var(--paper);
+  transform: scale(1.06);
 }
 
 /* Responsive */
