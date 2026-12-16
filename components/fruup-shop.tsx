@@ -29,7 +29,7 @@ function CutHeading({ phrase }: { phrase: string }) {
 function formatDeliveryDate(daysAhead: number) {
   const d = new Date();
   d.setDate(d.getDate() + daysAhead);
-  return d.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
+  return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
 }
 
 export default function FruupShop() {
