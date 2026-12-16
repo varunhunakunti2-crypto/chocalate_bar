@@ -11,12 +11,12 @@ const FAQS = [
     a: "Yes — every flavour is pressed from whole-fruit purée and dipped in dairy-free 70% dark chocolate. Our kitchen also handles tree nuts and soy.",
   },
   {
-    q: "How long do they keep in the freezer?",
-    a: "Up to 6 months at -18 °C. For the cleanest chocolate snap, let a bar rest for 2 minutes out of the wrapper before biting.",
+    q: "How should I store my Burst! energy bars?",
+    a: "Keep them in a cool, dry cupboard (15–20 °C) for up to 6 months. In warm summer weather, pop them in the fridge for 10 minutes before unwrapping for maximum snap.",
   },
   {
     q: "Can I stock Burst! in my café or shop?",
-    a: "Yes! Use the wholesale option below and Nell & Roo will send our trade freezer pack and tasting box details.",
+    a: "Yes! Use the wholesale option below and Nell & Roo will send our trade counter display and tasting box details.",
   },
 ];
 

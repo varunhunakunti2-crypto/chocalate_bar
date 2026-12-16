@@ -42,8 +42,10 @@ export default function CheckoutPage() {
 
   const counts = FLAVOURS.map(f => items.filter(id => id === f.id).length);
   const subtotal = items.reduce((sum, id) => sum + FLAVOURS[id].price, 0);
+  const discountRate = boxSize === 18 ? 0.15 : boxSize === 12 ? 0.1 : 0;
+  const discount = subtotal * discountRate;
   const shipping = items.length === 0 ? 0 : boxSize >= 12 ? 0 : 4.5;
-  const total = subtotal + shipping;
+  const total = subtotal - discount + shipping;
 
   const completeOrder = (e: React.FormEvent) => {
     e.preventDefault();
@@ -67,7 +69,7 @@ export default function CheckoutPage() {
               Thanks {name || "friend"}! Your dry-ice carton is scheduled for {postcode || "your address"}. (Local preview — nothing was charged or sent.)
             </p>
             <Link
-              href="/flavours"
+              href="/"
               className="inline-flex items-center justify-center h-12 px-7 rounded-full bg-[#251477] text-[#fffbef] font-bold hover:bg-[#38259b]"
             >
               Build another box
@@ -88,7 +90,7 @@ export default function CheckoutPage() {
                         sz === boxSize ? "bg-[#251477] text-[#fffbef] border-[#251477]" : "border-[#251477]/20"
                       }`}
                     >
-                      {sz} bars
+                      {sz} bars{sz === 12 ? " · 10% off" : sz === 18 ? " · 15% off" : ""}
                     </button>
                   ))}
                 </div>
@@ -209,8 +211,14 @@ export default function CheckoutPage() {
                   <span className="text-[#554879]">Bars subtotal</span>
                   <span className="font-bold">{formatMoney(subtotal)}</span>
                 </div>
+                {discount > 0 && (
+                  <div className="flex justify-between text-emerald-700">
+                    <span className="font-semibold">Box bundle discount ({Math.round(discountRate * 100)}% off)</span>
+                    <span className="font-bold">-{formatMoney(discount)}</span>
+                  </div>
+                )}
                 <div className="flex justify-between">
-                  <span className="text-[#554879]">Chilled dry-ice shipping</span>
+                  <span className="text-[#554879]">Chilled shipping</span>
                   <span className="font-bold">{shipping === 0 ? "Free" : formatMoney(shipping)}</span>
                 </div>
                 <div className="flex justify-between text-lg font-black pt-2 border-t border-[#251477]/15">

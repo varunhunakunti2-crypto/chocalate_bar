@@ -25,7 +25,7 @@ export default function DeliveryPage() {
     setChecked(
       isLocal
         ? `${clean} qualifies for next-day Pipwick & London chilled van delivery (${formatDeliveryDate(1)}).`
-        : `${clean} qualifies for tracked 24-hour dry-ice nationwide courier (${formatDeliveryDate(2)}).`
+        : `${clean} qualifies for tracked 24-hour temperature-controlled UK courier (${formatDeliveryDate(2)}).`
     );
   };
 
@@ -36,7 +36,7 @@ export default function DeliveryPage() {
       <main className="max-w-[1040px] mx-auto px-5 md:px-10 py-8 pb-20">
         <CutHeading phrase="DELIVERY" />
         <p className="text-lg leading-relaxed max-w-2xl mb-8">
-          Packed in sheep&apos;s-wool insulated cartons with food-grade dry ice so every bar arrives rock-solid at -18 °C.
+          Packed in insulated cocoa-husk cartons so every energy bar arrives crisp with a clean 70% chocolate snap.
         </p>
 
         <form onSubmit={checkPostcode} className="p-6 rounded-3xl bg-[#fffbef] border-[1.5px] border-[#251477]/15 mb-8">
@@ -80,7 +80,7 @@ export default function DeliveryPage() {
             <Snowflake className="w-6 h-6 mb-3" />
             <h2 className="text-lg font-black mb-1">36-hour doorstep guarantee</h2>
             <p className="text-sm text-[#554879] leading-relaxed">
-              Not home when the courier arrives? Our wool liners &amp; dry ice hold -18 °C for up to 36 hours. Free UK shipping on 12-bar and 18-bar boxes.
+              Not home when the courier arrives? Our insulated packs keep your bars cool and bloom-free for up to 36 hours. Free UK shipping on 12-bar and 18-bar boxes.
             </p>
           </div>
         </div>

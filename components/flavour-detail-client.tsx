@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Minus, Plus, Sparkles } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Minus, Plus, Sparkles, Star } from "lucide-react";
 import ArrowFillButton from "@/components/ui/arrow-fill-button";
 import { CutHeading } from "@/components/cut-heading";
 import { BOX_SIZES, FLAVOURS, STORAGE_KEY, formatMoney, type Flavour } from "@/lib/flavours";
@@ -10,6 +10,11 @@ import { BOX_SIZES, FLAVOURS, STORAGE_KEY, formatMoney, type Flavour } from "@/l
 export function FlavourDetailClient({ flavour }: { flavour: Flavour }) {
   const [qty, setQty] = useState(1);
   const [toast, setToast] = useState<string | null>(null);
+  const [notifyEmail, setNotifyEmail] = useState("");
+  const [notified, setNotified] = useState(false);
+  const [reviews, setReviews] = useState(flavour.reviews);
+  const [reviewAuthor, setReviewAuthor] = useState("");
+  const [reviewComment, setReviewComment] = useState("");
 
   useEffect(() => {
     document.body.style.setProperty("--bg", flavour.bg);
@@ -44,7 +49,7 @@ export function FlavourDetailClient({ flavour }: { flavour: Flavour }) {
 
   return (
     <main className="max-w-[1240px] mx-auto px-5 md:px-10 py-6 pb-20">
-      <Link href="/flavours" className="inline-flex items-center gap-2 text-sm font-bold mb-6 hover:opacity-75">
+      <Link href="/" className="inline-flex items-center gap-2 text-sm font-bold mb-6 hover:opacity-75">
         <ArrowLeft className="w-4 h-4" />
         <span>Back to all flavours</span>
       </Link>
@@ -60,6 +65,18 @@ export function FlavourDetailClient({ flavour }: { flavour: Flavour }) {
           </div>
 
           <CutHeading phrase={flavour.name} />
+
+          <div className="flex flex-wrap items-center gap-2.5 mb-4">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fffbef]/90 text-xs font-extrabold">
+              <Star className="w-3.5 h-3.5 fill-[#251477]" />
+              <span>{flavour.rating.toFixed(1)}</span>
+              <span className="text-[#554879] font-semibold">({flavour.reviewCount + (reviews.length - flavour.reviews.length)} reviews)</span>
+            </span>
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#251477] text-[#fffbef] text-xs font-bold">
+              Recommended for: {flavour.recommendedFor}
+            </span>
+          </div>
+
           <p className="text-[17px] leading-relaxed mb-6 max-w-lg">{flavour.desc}</p>
 
           {!flavour.soldOut ? (
@@ -99,24 +116,56 @@ export function FlavourDetailClient({ flavour }: { flavour: Flavour }) {
               />
             </div>
           ) : (
-            <div className="flex flex-wrap items-center gap-3 mb-8">
-              <span className="inline-flex items-center gap-2 h-12 px-4 rounded-full border-[1.6px] border-dashed border-[#251477]/45 text-sm font-extrabold uppercase">
-                <Sparkles className="w-3.5 h-3.5" />
-                Sold out
-              </span>
-              <Link href={`/flavours/${FLAVOURS[1].slug}`}>
-                <ArrowFillButton
-                  btnText="Try Wild Berry"
-                  href={`/flavours/${FLAVOURS[1].slug}`}
-                  bgColor="#251477"
-                  textColor="#fffbef"
-                  fillBgColor="#fffbef"
-                  fillTextColor="#251477"
-                  hoverFillBgColor="#fffbef"
-                  hoverFillTextColor="#251477"
-                  className="!h-[48px] !px-7 !pr-[62px] !text-[15px] !font-bold ![--icon-circle:34px] ![--icon-right:7px] max-[1025px]:!h-[48px] max-[1025px]:!px-7 max-[1025px]:!pr-[62px] max-[1025px]:!text-[15px] max-[1025px]:![--icon-circle:34px] max-[1025px]:![--icon-right:7px] max-md:!h-[48px] max-md:!px-7 max-md:!pr-[62px] max-md:!text-[15px] max-md:![--icon-circle:34px] max-md:![--icon-right:7px]"
-                />
-              </Link>
+            <div className="flex flex-col gap-3 mb-8">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-2 h-12 px-4 rounded-full border-[1.6px] border-dashed border-[#251477]/45 text-sm font-extrabold uppercase">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Sold out
+                </span>
+                <Link href={`/flavours/${FLAVOURS[1].slug}`}>
+                  <ArrowFillButton
+                    btnText="Try Wild Berry"
+                    href={`/flavours/${FLAVOURS[1].slug}`}
+                    bgColor="#251477"
+                    textColor="#fffbef"
+                    fillBgColor="#fffbef"
+                    fillTextColor="#251477"
+                    hoverFillBgColor="#fffbef"
+                    hoverFillTextColor="#251477"
+                    className="!h-[48px] !px-7 !pr-[62px] !text-[15px] !font-bold ![--icon-circle:34px] ![--icon-right:7px] max-[1025px]:!h-[48px] max-[1025px]:!px-7 max-[1025px]:!pr-[62px] max-[1025px]:!text-[15px] max-[1025px]:![--icon-circle:34px] max-[1025px]:![--icon-right:7px] max-md:!h-[48px] max-md:!px-7 max-md:!pr-[62px] max-md:!text-[15px] max-md:![--icon-circle:34px] max-md:![--icon-right:7px]"
+                  />
+                </Link>
+              </div>
+              {notified ? (
+                <p className="inline-flex items-center gap-1.5 text-sm font-bold">
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>We&apos;ll email {notifyEmail} when Black Cherry is back!</span>
+                </p>
+              ) : (
+                <form
+                  onSubmit={e => {
+                    e.preventDefault();
+                    if (!notifyEmail.trim()) return;
+                    setNotified(true);
+                  }}
+                  className="flex flex-wrap items-center gap-2"
+                >
+                  <input
+                    type="email"
+                    required
+                    value={notifyEmail}
+                    onChange={e => setNotifyEmail(e.target.value)}
+                    placeholder="Notify me when it's back (email)"
+                    className="h-10 px-4 rounded-full border-[1.5px] border-[#251477]/35 bg-[#fffbef]/90 text-sm text-[#251477] min-w-[230px]"
+                  />
+                  <button
+                    type="submit"
+                    className="h-10 px-4 rounded-full bg-[#251477] text-[#fffbef] text-xs font-extrabold uppercase tracking-wider cursor-pointer hover:bg-[#38259b]"
+                  >
+                    Notify me
+                  </button>
+                </form>
+              )}
             </div>
           )}
 
@@ -165,6 +214,70 @@ export function FlavourDetailClient({ flavour }: { flavour: Flavour }) {
             ))}
           </div>
         </div>
+      </section>
+
+      <section id="reviews" className="mt-8 p-6 rounded-3xl bg-[#fffbef] border border-[#251477]/15">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <h2 className="text-lg font-black">Verified Customer Reviews</h2>
+          <span className="inline-flex items-center gap-1.5 text-sm font-extrabold">
+            <Star className="w-4 h-4 fill-[#251477]" />
+            <span>{flavour.rating.toFixed(1)} / 5.0</span>
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          {reviews.map((rev, i) => (
+            <div key={i} className="p-4 rounded-2xl bg-[#251477]/5 border border-[#251477]/10">
+              <div className="flex items-center justify-between mb-1.5">
+                <strong className="text-sm">{rev.author}</strong>
+                <span className="text-xs text-[#554879]">{rev.date}</span>
+              </div>
+              <div className="flex gap-0.5 mb-2">
+                {Array.from({ length: rev.rating }, (_, s) => (
+                  <Star key={s} className="w-3.5 h-3.5 fill-[#251477]" />
+                ))}
+              </div>
+              <p className="text-sm text-[#251477]/85 leading-relaxed">{rev.comment}</p>
+            </div>
+          ))}
+        </div>
+
+        <form
+          onSubmit={e => {
+            e.preventDefault();
+            if (!reviewAuthor.trim() || !reviewComment.trim()) return;
+            setReviews(prev => [
+              { author: reviewAuthor.trim(), rating: 5, date: "Just now", comment: reviewComment.trim() },
+              ...prev,
+            ]);
+            setReviewAuthor("");
+            setReviewComment("");
+          }}
+          className="flex flex-wrap gap-2.5 pt-4 border-t border-[#251477]/15"
+        >
+          <input
+            type="text"
+            required
+            value={reviewAuthor}
+            onChange={e => setReviewAuthor(e.target.value)}
+            placeholder="Your name"
+            className="h-10 px-3.5 rounded-xl border border-[#251477]/20 bg-white text-sm"
+          />
+          <input
+            type="text"
+            required
+            value={reviewComment}
+            onChange={e => setReviewComment(e.target.value)}
+            placeholder={`Review ${flavour.name}...`}
+            className="flex-1 min-w-[200px] h-10 px-3.5 rounded-xl border border-[#251477]/20 bg-white text-sm"
+          />
+          <button
+            type="submit"
+            className="h-10 px-5 rounded-full bg-[#251477] text-[#fffbef] text-sm font-bold cursor-pointer hover:bg-[#38259b]"
+          >
+            Post review
+          </button>
+        </form>
       </section>
 
       {toast && (

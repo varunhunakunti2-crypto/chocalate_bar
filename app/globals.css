@@ -225,11 +225,17 @@ body.drawer-open .shop-shell {
   position: absolute;
   left: 8px;
   right: 8px;
-  bottom: -4px;
-  height: 3px;
+  bottom: -6px;
+  height: 3.5px;
   border-radius: 999px;
   background: var(--ink);
-  transform: rotate(-2deg);
+  transform-origin: left center;
+  animation: packetTimer 3s linear infinite;
+}
+
+@keyframes packetTimer {
+  0% { transform: scaleX(0) rotate(-2deg); opacity: .7; }
+  100% { transform: scaleX(1) rotate(-2deg); opacity: 1; }
 }
 
 .flying {

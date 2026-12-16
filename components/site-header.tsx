@@ -33,7 +33,7 @@ export function SiteHeader({ activeRoute }: { activeRoute: "home" | "flavours" |
   }, []);
 
   const navItems: Array<{ label: string; href: string; key: typeof activeRoute }> = [
-    { label: "Flavours", href: "/flavours", key: "flavours" },
+    { label: "Flavours", href: "/", key: "flavours" },
     { label: "Our story", href: "/story", key: "story" },
     { label: "Delivery", href: "/delivery", key: "delivery" },
     { label: "Contact", href: "/contact", key: "contact" },

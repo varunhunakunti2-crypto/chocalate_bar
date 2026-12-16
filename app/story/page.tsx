@@ -22,7 +22,7 @@ export default function StoryPage() {
         </div>
 
         <p className="text-xl md:text-2xl font-bold leading-snug mb-8 max-w-3xl">
-          Two sisters. One freezer. Nell &amp; Roo started Burst! in a converted Pipwick dairy with a single borrowed batch-freezer and a crate of bruised passion fruit.
+          Two sisters. One tempering room. Nell &amp; Roo started Burst! in a converted Pipwick dairy with a single borrowed marble slab and a crate of bruised passion fruit.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
@@ -30,7 +30,7 @@ export default function StoryPage() {
             <div className="text-xs font-extrabold uppercase tracking-widest text-[#ff72ab] mb-2">01 · Real Fruit</div>
             <h2 className="text-lg font-black mb-2">Pressed each morning</h2>
             <p className="text-sm leading-relaxed text-[#554879]">
-              Every bar begins with whole-fruit purée, tart citrus juice, and a juicy seeded core — never concentrates or synthetic extracts.
+              Every bar begins with whole-fruit purée, toasted oats, and a juicy seeded core — never concentrates or synthetic extracts.
             </p>
           </div>
           <div className="p-6 rounded-3xl border-[1.5px] border-[#251477]/15 bg-white/60">
@@ -51,7 +51,7 @@ export default function StoryPage() {
 
         <ArrowFillButton
           btnText="Explore all 5 flavours"
-          href="/flavours"
+          href="/"
           bgColor="#251477"
           textColor="#fffbef"
           fillBgColor="#fffbef"

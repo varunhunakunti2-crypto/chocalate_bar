@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { ArrowLeft, ArrowRight, Box, Menu, Minus, Pencil, Plus, RotateCcw, Sparkles, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Box, Menu, Minus, Pencil, Plus, RotateCcw, Sparkles, Star, X } from "lucide-react";
 import ArrowFillButton from "@/components/ui/arrow-fill-button";
 import { buildCutSvg } from "@/lib/cut";
 import { BOX_SIZES, FLAVOURS, GIFT_PRESETS, formatMoney } from "@/lib/flavours";
@@ -41,6 +41,10 @@ export default function FruupShop() {
   const [history, setHistory] = useState<Array<{ boxSize: number; items: number[]; giftNote: string }>>([]);
   const [sheetStack, setSheetStack] = useState<Sheet[]>([]);
   const [toast, setToast] = useState<{ msg: string; undo: boolean } | null>(null);
+  const [paused, setPaused] = useState(false);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const [notifyEmail, setNotifyEmail] = useState("");
+  const [notified, setNotified] = useState(false);
 
   const dialogRef = useRef<HTMLDialogElement>(null);
   const basketRef = useRef<HTMLAnchorElement>(null);
@@ -91,6 +95,17 @@ export default function FruupShop() {
     });
     lastIdxRef.current = activeIndex;
   }, [activeIndex]);
+
+  // Auto-cycle flavours every 3 seconds in a loop (pauses on hover/drawer/reduced-motion)
+  useEffect(() => {
+    if (paused || sheetStack.length > 0) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => {
+      setActiveIndex(i => (i + 1) % FLAVOURS.length);
+      setQty(1);
+    }, 3000);
+    return () => window.clearInterval(id);
+  }, [paused, sheetStack.length, activeIndex]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -230,7 +245,7 @@ export default function FruupShop() {
           </a>
 
           <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
-            <Link href="/flavours" className="relative text-base font-semibold py-1.5 cursor-pointer hover:opacity-75">
+            <Link href="/" className="relative text-base font-semibold py-1.5 cursor-pointer hover:opacity-75">
               <span>Flavours</span>
               <svg className="absolute left-1/2 -bottom-1 -translate-x-1/2 w-[72px] h-[9px] text-[#251477]" viewBox="0 0 88 10" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
                 <path d="M2 5c5.5-5 10.5 5 16 0s10.5 5 16 0 10.5 5 16 0 10.5 5 16 0 10.5 5 16 0" />
@@ -263,8 +278,8 @@ export default function FruupShop() {
               </span>
             </Link>
             <Link
-              href="/flavours"
-              aria-label="Open flavours page"
+              href="/"
+              aria-label="Open flavours home"
               className="md:hidden inline-flex w-[42px] h-[42px] rounded-full border-[1.5px] border-[#251477]/30 items-center justify-center cursor-pointer"
             >
               <Menu className="w-5 h-5" />
@@ -276,7 +291,7 @@ export default function FruupShop() {
           <section className="info" aria-live="polite">
             <div className="inline-flex items-center gap-2.5 text-[13px] font-bold tracking-[0.12em] uppercase mb-4">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>FRUIT ICE</span>
+              <span>ENERGY BAR</span>
               <span className="w-8 h-[1.5px] bg-current opacity-55" aria-hidden="true" />
               <span>{active.indexLabel}</span>
             </div>
@@ -290,7 +305,21 @@ export default function FruupShop() {
               )}
             </div>
 
-            <p className="text-[17px] leading-[1.48] max-w-[400px] mb-3.5 text-[#251477]">{active.desc}</p>
+            <p className="text-[17px] leading-[1.48] max-w-[400px] mb-3 text-[#251477]">{active.desc}</p>
+
+            <div className="flex flex-wrap items-center gap-2 mb-3.5">
+              <Link
+                href={`/flavours/${active.slug}#reviews`}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fffbef]/90 text-xs font-extrabold text-[#251477] hover:scale-105 transition-transform"
+              >
+                <Star className="w-3.5 h-3.5 fill-[#251477]" />
+                <span>{active.rating.toFixed(1)}</span>
+                <span className="text-[#554879] font-semibold">({active.reviewCount} reviews)</span>
+              </Link>
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#251477]/12 text-xs font-bold text-[#251477]">
+                {active.recommendedFor}
+              </span>
+            </div>
 
             <button
               type="button"
@@ -350,38 +379,94 @@ export default function FruupShop() {
                   </div>
                 </div>
               ) : (
-                <div className="flex flex-wrap items-center gap-3.5">
-                  <div className="inline-flex items-center gap-2 h-12 px-4 rounded-full border-[1.6px] border-dashed border-[#251477]/45 text-sm font-extrabold tracking-wider uppercase">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>Sold out</span>
+                <div className="flex flex-col gap-3">
+                  <div className="flex flex-wrap items-center gap-3.5">
+                    <div className="inline-flex items-center gap-2 h-12 px-4 rounded-full border-[1.6px] border-dashed border-[#251477]/45 text-sm font-extrabold tracking-wider uppercase">
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>Sold out</span>
+                    </div>
+                    <ArrowFillButton
+                      btnText="Try Wild Berry"
+                      href="#wild-berry"
+                      bgColor="#251477"
+                      textColor="#fffbef"
+                      fillBgColor="#fffbef"
+                      fillTextColor="#251477"
+                      hoverFillBgColor="#fffbef"
+                      hoverFillTextColor="#251477"
+                      className="!h-[48px] !px-7 !pr-[62px] !text-[15px] !font-bold ![--icon-circle:34px] ![--icon-right:7px] max-[1025px]:!h-[48px] max-[1025px]:!px-7 max-[1025px]:!pr-[62px] max-[1025px]:!text-[15px] max-[1025px]:![--icon-circle:34px] max-[1025px]:![--icon-right:7px] max-md:!h-[48px] max-md:!px-7 max-md:!pr-[62px] max-md:!text-[15px] max-md:![--icon-circle:34px] max-md:![--icon-right:7px] shadow-[0_8px_20px_rgba(37,20,119,0.16)]"
+                      onClick={e => {
+                        e.preventDefault();
+                        pickFlavour(1);
+                      }}
+                    />
                   </div>
-                  <ArrowFillButton
-                    btnText="Try Wild Berry"
-                    href="#wild-berry"
-                    bgColor="#251477"
-                    textColor="#fffbef"
-                    fillBgColor="#fffbef"
-                    fillTextColor="#251477"
-                    hoverFillBgColor="#fffbef"
-                    hoverFillTextColor="#251477"
-                    className="!h-[48px] !px-7 !pr-[62px] !text-[15px] !font-bold ![--icon-circle:34px] ![--icon-right:7px] max-[1025px]:!h-[48px] max-[1025px]:!px-7 max-[1025px]:!pr-[62px] max-[1025px]:!text-[15px] max-[1025px]:![--icon-circle:34px] max-[1025px]:![--icon-right:7px] max-md:!h-[48px] max-md:!px-7 max-md:!pr-[62px] max-md:!text-[15px] max-md:![--icon-circle:34px] max-md:![--icon-right:7px] shadow-[0_8px_20px_rgba(37,20,119,0.16)]"
-                    onClick={e => {
-                      e.preventDefault();
-                      pickFlavour(1);
-                    }}
-                  />
+
+                  {notified ? (
+                    <p className="text-sm font-bold text-[#251477]">
+                      ✓ We&apos;ll email {notifyEmail} as soon as Black Cherry is back!
+                    </p>
+                  ) : (
+                    <form
+                      onSubmit={e => {
+                        e.preventDefault();
+                        if (!notifyEmail.trim()) return;
+                        try {
+                          localStorage.setItem("burst_restock_email", notifyEmail.trim());
+                        } catch {}
+                        setNotified(true);
+                        setPaused(false);
+                        showToast("Restock alert saved for Black Cherry!", false);
+                      }}
+                      className="flex flex-wrap items-center gap-2"
+                    >
+                      <input
+                        type="email"
+                        required
+                        value={notifyEmail}
+                        onFocus={() => setPaused(true)}
+                        onBlur={() => setPaused(false)}
+                        onChange={e => setNotifyEmail(e.target.value)}
+                        placeholder="Notify me when it's back (email)"
+                        className="h-10 px-4 rounded-full border-[1.5px] border-[#251477]/35 bg-[#fffbef]/90 text-sm text-[#251477] placeholder:text-[#554879] min-w-[230px]"
+                      />
+                      <button
+                        type="submit"
+                        className="h-10 px-4 rounded-full bg-[#251477] text-[#fffbef] text-xs font-extrabold uppercase tracking-wider cursor-pointer hover:bg-[#38259b]"
+                      >
+                        Notify me
+                      </button>
+                    </form>
+                  )}
                 </div>
               )}
             </div>
           </section>
 
-          <section className="stage" aria-label="Product showcase">
-            <div className="picture" ref={pictureRef}>
+          <section
+            className="stage"
+            aria-label="Product showcase"
+            onMouseMove={e => {
+              const r = e.currentTarget.getBoundingClientRect();
+              const x = (e.clientX - r.left) / r.width - 0.5;
+              const y = (e.clientY - r.top) / r.height - 0.5;
+              setTilt({ rx: -y * 10, ry: x * 12 });
+            }}
+            onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
+          >
+            <div
+              className="picture"
+              ref={pictureRef}
+              style={{
+                transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+                transition: tilt.rx === 0 && tilt.ry === 0 ? "transform 0.45s var(--spring), left .54s var(--slide)" : "transform 0.12s ease-out, left .54s var(--slide)",
+              }}
+            >
               {FLAVOURS.map(f => (
                 <img
                   key={f.id}
                   src={`/assets/ice${f.id}.webp`}
-                  alt={`${f.name} fruit ice bar`}
+                  alt={`${f.name} energy bar`}
                   className={`ice ${f.id === active.id ? "shown" : ""}`}
                 />
               ))}
@@ -389,7 +474,12 @@ export default function FruupShop() {
             <div className="ground" aria-hidden="true" />
           </section>
 
-          <nav className="lineup" aria-label="Flavour switcher">
+          <nav
+            className="lineup"
+            aria-label="Flavour switcher"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+          >
             <button
               type="button"
               onClick={() => pickFlavour(activeIndex - 1)}
@@ -575,6 +665,13 @@ export default function FruupShop() {
                     <h3 className="font-bold text-[15px] mb-1">Allergens &amp; dietary</h3>
                     <p className="text-sm text-[#554879] leading-relaxed">{f.allergens}</p>
                   </div>
+                  <Link
+                    href={`/flavours/${f.slug}`}
+                    onClick={closeDrawer}
+                    className="w-full h-11 rounded-full border-[1.5px] border-[#251477]/30 text-sm font-bold inline-flex items-center justify-center mt-2 cursor-pointer hover:bg-[#251477]/5"
+                  >
+                    Full nutrition &amp; pairing notes →
+                  </Link>
                   {items.length > 0 && (
                     <button
                       type="button"
