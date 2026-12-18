@@ -616,6 +616,7 @@ export default function FruupShop() {
               <input
                 id="home-postcode"
                 type="text"
+                suppressHydrationWarning
                 value={postcode}
                 onChange={e => setPostcode(e.target.value)}
                 placeholder="e.g. SW1A 1AA or M1 1AE"
@@ -623,6 +624,7 @@ export default function FruupShop() {
               />
               <button
                 type="submit"
+                suppressHydrationWarning
                 className="h-12 px-6 rounded-full bg-[#251477] text-[#fffbef] font-bold cursor-pointer hover:bg-[#38259b]"
               >
                 Check availability
@@ -721,6 +723,7 @@ export default function FruupShop() {
                     <label className="block text-xs font-extrabold uppercase tracking-wider mb-1">Your name</label>
                     <input
                       required
+                      suppressHydrationWarning
                       value={contactName}
                       onChange={e => setContactName(e.target.value)}
                       placeholder="Alex Morgan"
@@ -733,6 +736,7 @@ export default function FruupShop() {
                     <input
                       required
                       type="email"
+                      suppressHydrationWarning
                       value={contactEmail}
                       onChange={e => setContactEmail(e.target.value)}
                       placeholder="alex@example.com"
@@ -743,6 +747,7 @@ export default function FruupShop() {
                   <div>
                     <label className="block text-xs font-extrabold uppercase tracking-wider mb-1">Topic</label>
                     <select
+                      suppressHydrationWarning
                       value={contactTopic}
                       onChange={e => setContactTopic(e.target.value)}
                       className="w-full h-11 px-3.5 rounded-xl border-[1.5px] border-[#251477]/20 bg-white font-semibold"
@@ -759,6 +764,7 @@ export default function FruupShop() {
                     <textarea
                       required
                       rows={4}
+                      suppressHydrationWarning
                       value={contactMessage}
                       onChange={e => setContactMessage(e.target.value)}
                       placeholder="Tell us how we can help..."
@@ -768,6 +774,7 @@ export default function FruupShop() {
 
                   <button
                     type="submit"
+                    suppressHydrationWarning
                     className="h-12 rounded-full bg-[#251477] text-[#fffbef] font-bold cursor-pointer hover:bg-[#38259b]"
                   >
                     Send message
