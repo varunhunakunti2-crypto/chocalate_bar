@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { TruckPreloader } from "@/components/ui/truck-preloader";
 import "./globals.css";
 
@@ -21,14 +20,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <Script id="domain-guard" strategy="beforeInteractive">
-          {`
-            var ok = ['yourdomain.com', 'www.yourdomain.com', 'localhost', '127.0.0.1'];
-            if (ok.indexOf(location.hostname) === -1) {
-              document.documentElement.innerHTML = 'This copy is not allowed.';
-            }
-          `}
-        </Script>
         <TruckPreloader />
         {children}
       </body>
